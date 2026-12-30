@@ -1,0 +1,148 @@
+{
+  "n_train_regimes": 16,
+  "n_val_regimes": 4,
+  "n_id_test_regimes": 4,
+  "n_ood_test_regimes": 4,
+  "model_summary": [
+    {
+      "model": "PINN ResNet (Monotonicity)",
+      "id_rmse": 0.027656861957660334,
+      "ood_rmse": 0.18970215130821666,
+      "mono_b_viol_pct": 0.0,
+      "mono_y_viol_pct": 0.06830601092896176,
+      "infer_ms_per_grid": 0.6413833325495943
+    },
+    {
+      "model": "Poly-2 Ridge Baseline",
+      "id_rmse": 0.11724674845999594,
+      "ood_rmse": 0.588480611260098,
+      "mono_b_viol_pct": 7.5,
+      "mono_y_viol_pct": 7.786885245901639,
+      "infer_ms_per_grid": 0.12
+    },
+    {
+      "model": "ResNet MLP (No Physics)",
+      "id_rmse": 0.02719559882792777,
+      "ood_rmse": 0.21102621091665366,
+      "mono_b_viol_pct": 0.0,
+      "mono_y_viol_pct": 4.26912568306011,
+      "infer_ms_per_grid": 0.7510916669464981
+    }
+  ],
+  "hybrid_warmstart": [
+    {
+      "split": "ID",
+      "r": 0.011,
+      "sigma_eps": 0.02,
+      "lambda_mat": 0.08,
+      "cold_iters": 168,
+      "warm_iters": 171,
+      "iter_reduction_pct": -1.7857142857142794,
+      "cold_ms": 110.1811999687925,
+      "warm_ms": 254.4377000303939,
+      "pure_surrogate_rmse": 0.025607234391352218,
+      "hybrid_pricing_residual": 1.445275215505859e-06,
+      "converged": true
+    },
+    {
+      "split": "ID",
+      "r": 0.013,
+      "sigma_eps": 0.024,
+      "lambda_mat": 0.12,
+      "cold_iters": 162,
+      "warm_iters": 139,
+      "iter_reduction_pct": 14.197530864197528,
+      "cold_ms": 128.11350001720712,
+      "warm_ms": 219.11830001045018,
+      "pure_surrogate_rmse": 0.030240741707796857,
+      "hybrid_pricing_residual": 1.3924275527044117e-06,
+      "converged": true
+    },
+    {
+      "split": "ID",
+      "r": 0.009,
+      "sigma_eps": 0.024,
+      "lambda_mat": 0.2,
+      "cold_iters": 192,
+      "warm_iters": 125,
+      "iter_reduction_pct": 34.895833333333336,
+      "cold_ms": 164.2981000477448,
+      "warm_ms": 160.85590003058314,
+      "pure_surrogate_rmse": 0.02401056241080272,
+      "hybrid_pricing_residual": 1.4403711988686396e-06,
+      "converged": true
+    },
+    {
+      "split": "ID",
+      "r": 0.015,
+      "sigma_eps": 0.023,
+      "lambda_mat": 0.3,
+      "cold_iters": 87,
+      "warm_iters": 76,
+      "iter_reduction_pct": 12.643678160919535,
+      "cold_ms": 101.10509995138273,
+      "warm_ms": 119.4701999775134,
+      "pure_surrogate_rmse": 0.028913602055000372,
+      "hybrid_pricing_residual": 1.4636955255609152e-06,
+      "converged": true
+    },
+    {
+      "split": "OOD",
+      "r": 0.028,
+      "sigma_eps": 0.025,
+      "lambda_mat": 0.05,
+      "cold_iters": 202,
+      "warm_iters": 208,
+      "iter_reduction_pct": -2.970297029702973,
+      "cold_ms": 168.0908999987878,
+      "warm_ms": 237.67609999049455,
+      "pure_surrogate_rmse": 0.10103488173135994,
+      "hybrid_pricing_residual": 2.0856934387358805e-06,
+      "converged": true
+    },
+    {
+      "split": "OOD",
+      "r": 0.012,
+      "sigma_eps": 0.042,
+      "lambda_mat": 0.05,
+      "cold_iters": 305,
+      "warm_iters": 206,
+      "iter_reduction_pct": 32.45901639344262,
+      "cold_ms": 259.5220999792218,
+      "warm_ms": 274.020999961067,
+      "pure_surrogate_rmse": 0.21563637107691233,
+      "hybrid_pricing_residual": 1.5561702166877467e-06,
+      "converged": true
+    },
+    {
+      "split": "OOD",
+      "r": 0.025,
+      "sigma_eps": 0.038,
+      "lambda_mat": 0.04,
+      "cold_iters": 190,
+      "warm_iters": 180,
+      "iter_reduction_pct": 5.263157894736848,
+      "cold_ms": 150.35939996596426,
+      "warm_ms": 265.78979997429997,
+      "pure_surrogate_rmse": 0.13737320290865324,
+      "hybrid_pricing_residual": 1.8908819423568701e-06,
+      "converged": true
+    },
+    {
+      "split": "OOD",
+      "r": 0.01,
+      "sigma_eps": 0.025,
+      "lambda_mat": 1.0,
+      "cold_iters": 83,
+      "warm_iters": 87,
+      "iter_reduction_pct": -4.819277108433728,
+      "cold_ms": 55.885300040245056,
+      "warm_ms": 97.76239999337122,
+      "pure_surrogate_rmse": 0.18494698333129347,
+      "hybrid_pricing_residual": 1.4159149420711614e-06,
+      "converged": true
+    }
+  ],
+  "id_mean_iter_reduction_pct": 14.98783201818403,
+  "ood_mean_iter_reduction_pct": 7.483150037510691
+}

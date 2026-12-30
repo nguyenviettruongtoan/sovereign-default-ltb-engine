@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      MPLBACKEND: "Agg"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies and compile native C++17 kernel (-O3 -Wall -Wextra -Werror)
+        run: |
+          python -m pip install --upgrade pip setuptools wheel
+          python -m pip install -e ".[test]"
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          python build_cpp.py
+
+      - name: Verify C++17 shared library loaded
+        run: |
+          python -c "from sovereign_debt import CPP_AVAILABLE, LIB_PATH; assert CPP_AVAILABLE, 'C++17 library failed to load'; print(f'CPP_AVAILABLE=True ({LIB_PATH})')"
+
+      - name: Run full pytest suite (math theorems, C++17 parity, SMM, fiscal rules, zero-leakage, artifacts)
+        run: |
+          python -m pytest -v
+
+      - name: Verify reproducible figure & Plotly dashboard renderer (< 300 KB)
+        run: |
+          python -m experiments.render_artifacts
+          python -c "from pathlib import Path; p = Path('dashboard/index.html'); sz = p.stat().st_size; assert sz < 300_000, f'Dashboard too large: {sz}'; print(f'Dashboard size OK: {sz/1024:.1f} KB')"

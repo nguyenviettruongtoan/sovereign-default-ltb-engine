@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sovereign-default-ltb-engine"
+version = "1.0.0"
+description = "Long-Term Sovereign Debt Default Engine: C++17 Structural Solver, SMM Recovery, Physics-Informed Neural Operator Surrogate, and Optimal Fiscal Rules."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Nguyen Viet Truong Toan", email = "nvttlearncode@users.noreply.github.com"}
+]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+ml = [
+    "torch>=2.1",
+]
+test = [
+    "pytest>=8.0",
+]
+report = [
+    "python-docx>=1.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-ra"
